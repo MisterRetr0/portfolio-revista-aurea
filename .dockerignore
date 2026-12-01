@@ -1,0 +1,16 @@
+.git
+.github
+node_modules
+.next
+out
+.env*
+!.env.example
+docs
+.data
+deploy
+scripts
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+Dockerfile
+.dockerignore

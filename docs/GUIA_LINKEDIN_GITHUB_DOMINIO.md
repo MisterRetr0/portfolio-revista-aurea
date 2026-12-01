@@ -7,12 +7,11 @@ Proporción: lo técnico y los proyectos llevan ~61.8 % del espacio; las habilid
 
 ## 1. Dominio: ✅ `camilojimenez.dev` (comprado en Cloudflare, 30 nov 2026)
 
-**Conectarlo a Vercel (cuando el sitio esté desplegado):**
-1. En Vercel: Project → Settings → Domains → añade `camilojimenez.dev` y `www.camilojimenez.dev`, y elige que `www` redirija al apex.
-2. En Cloudflare → camilojimenez.dev → DNS: crea exactamente los registros que te muestre Vercel (normalmente `A @ 76.76.21.21` y `CNAME www cname.vercel-dns.com`).
-3. En esos registros, el **proxy en "DNS only" (nube gris)**: así Vercel emite el certificado y recibe la geolocalización aproximada que usa `/api/mood`.
-4. `.dev` obliga a usar HTTPS (HSTS precargado): hasta que Vercel emita el certificado, el sitio no abre. Es normal y tarda unos minutos.
-5. Correo: con **Cloudflare Email Routing** (gratis) puedes reenviar `hola@camilojimenez.dev` a tu Gmail y usarlo en el portfolio y en LinkedIn.
+**Conectarlo al servidor `finca`:** sigue la guía [`deploy/finca/README.md`](../deploy/finca/README.md) (túnel de Cloudflare, ruta pública, redirección de `www` y cabeceras de ubicación). Alternativa: Vercel (Project → Settings → Domains, con los registros que indique Vercel en "DNS only").
+
+`.dev` obliga a usar HTTPS (HSTS precargado); Cloudflare lo resuelve con el túnel.
+
+Correo: con **Cloudflare Email Routing** (gratis) puedes reenviar `hola@camilojimenez.dev` a tu Gmail y usarlo en el portfolio y en LinkedIn.
 
 ### Notas originales sobre la elección
 

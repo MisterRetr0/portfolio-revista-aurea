@@ -21,20 +21,18 @@ En `src/content/projects.ts`, entrada `id: "en-proceso"`: cambia `stage` (etapa 
 ## Variables de entorno
 Ver `.env.example`: `SITE_URL` (por defecto `https://camilojimenez.dev`), `TELEMETRY_SALT`, `SUMMARY_TOKEN`, `CONTACT_WEBHOOK_URL` y `ANTHROPIC_API_KEY` (opcional).
 
-## Despliegue en Vercel
-1. Sube el repositorio a tu cuenta (este proyecto no incluye remoto) e impórtalo en Vercel.
-2. Define las variables de entorno en Project Settings.
-3. Despliega. Para telemetría persistente implementa `TelemetryStore` con KV/Upstash/Postgres (ver `docs/ARQUITECTURA.md`).
+## Despliegue
+**Principal: servidor `finca`** (Docker + Cloudflare Tunnel propio). Cada push a `main` pasa el CI, publica la imagen `ghcr.io/misterretr0/portfolio-revista-aurea` y el servidor se actualiza solo. Guía paso a paso (túnel, DNS, redirección de `www`, cabeceras de ubicación, instalación y vuelta atrás): [`deploy/finca/README.md`](deploy/finca/README.md).
+
+Para probar la imagen en local (si tienes Docker): `docker build -t portfolio . && docker run --rm -p 3000:3000 portfolio`. Sonda de salud: `GET /api/healthz`.
+
+**Alternativa: Vercel.** Importa el repositorio, define las variables de entorno y despliega. `/api/mood` también lee las cabeceras `x-vercel-ip-*`. Para telemetría persistente implementa `TelemetryStore` (ver `docs/ARQUITECTURA.md`).
 
 ## Dominio
-El dominio definitivo es `camilojimenez.dev` (comprado en Cloudflare; el despliegue es en Vercel).
-1. En Vercel, Project Settings > Domains: agrega `camilojimenez.dev` y `www.camilojimenez.dev`.
-2. En Cloudflare DNS crea los registros que Vercel indique (normalmente `A @ 76.76.21.21` y `CNAME www cname.vercel-dns.com`) en modo **DNS only** (nube gris).
-3. En Vercel configura la redirección de `www` al dominio apex (`camilojimenez.dev`).
-4. Verifica que `SITE_URL=https://camilojimenez.dev` esté definida.
+`camilojimenez.dev` se compró en Cloudflare y apunta al túnel de `finca` (ver la guía de despliegue). `SITE_URL=https://camilojimenez.dev` debe estar definida.
 
 ## Documentación
-`docs/ARQUITECTURA.md`, `docs/RENDIMIENTO_120FPS.md`, `docs/ORQUESTADOR_UIUX.md`, `docs/BRIEF_ORQUESTADOR.md`.
+`deploy/finca/README.md`, `docs/ARQUITECTURA.md`, `docs/RENDIMIENTO_120FPS.md`, `docs/ORQUESTADOR_UIUX.md`, `docs/BRIEF_ORQUESTADOR.md`.
 
 ## Privacidad
 Telemetría mínima: sin cookies, sin IP en claro, respeta Do Not Track. Detalle en el colofón del sitio.

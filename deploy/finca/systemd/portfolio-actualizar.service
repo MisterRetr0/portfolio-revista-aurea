@@ -1,0 +1,10 @@
+[Unit]
+Description=Portafolio: actualizar a la última imagen publicada por el CI
+Requires=docker.service
+After=docker.service network-online.target portfolio.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/portfolio-actualizar
+TimeoutStartSec=600

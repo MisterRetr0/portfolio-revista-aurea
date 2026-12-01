@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { geoFromHeaders } from "@/lib/geo-headers";
 import { moodFromHour, moodFromWeather } from "@/lib/mood";
 import type { MoodResponse } from "@/types";
 
@@ -41,13 +42,12 @@ export async function GET(req: Request) {
   const { hour, lat: qLat, lon: qLon } = parsed.data;
 
   // (a) coordenadas explícitas (botón "Usar mi ubicación exacta") o cabeceras del proveedor
-  const hLat = Number(req.headers.get("x-vercel-ip-latitude"));
-  const hLon = Number(req.headers.get("x-vercel-ip-longitude"));
-  const hasHeaders = req.headers.get("x-vercel-ip-latitude") !== null && Number.isFinite(hLat) && Number.isFinite(hLon);
-  const lat = qLat !== undefined && qLon !== undefined ? round2(qLat) : hasHeaders ? round2(hLat) : undefined;
-  const lon = qLat !== undefined && qLon !== undefined ? round2(qLon) : hasHeaders ? round2(hLon) : undefined;
-  const cityRaw = req.headers.get("x-vercel-ip-city");
-  const city = cityRaw && qLat === undefined ? safeDecode(cityRaw) : undefined;
+  //     (Cloudflare primero, luego Vercel)
+  const geo = geoFromHeaders(req.headers);
+  const explicit = qLat !== undefined && qLon !== undefined;
+  const lat = explicit ? round2(qLat) : geo?.lat;
+  const lon = explicit ? round2(qLon) : geo?.lon;
+  const city = !explicit ? geo?.city : undefined;
 
   if (lat !== undefined && lon !== undefined) {
     try {
@@ -71,12 +71,4 @@ export async function GET(req: Request) {
   }
   const body: MoodResponse = { mood: "amber-day", source: "manual-default" };
   return NextResponse.json(body);
-}
-
-function safeDecode(v: string): string {
-  try {
-    return decodeURIComponent(v);
-  } catch {
-    return v;
-  }
 }

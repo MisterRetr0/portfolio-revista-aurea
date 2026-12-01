@@ -1,0 +1,82 @@
+# Portafolio camilojimenez.dev en el servidor "finca". Proyecto Compose propio, aislado de
+# Cafetección: túnel de Cloudflare propio, redes propias y nada compartido con /srv/cafeteccion.
+#
+# Va en /srv/portfolio/docker-compose.yml. No publica ningún puerto en el servidor: el único
+# camino hacia la web es cloudflared (conexión de salida hacia Cloudflare).
+# En el panel de Cloudflare, el servicio público del túnel apunta a  http://portfolio:3000
+name: portfolio
+
+services:
+  portfolio:
+    # PORTFOLIO_IMAGE lo fija portfolio-actualizar en .env con el digest en marcha.
+    image: ${PORTFOLIO_IMAGE:-ghcr.io/misterretr0/portfolio-revista-aurea:latest}
+    env_file:
+      - config/portfolio.env
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid,nodev
+      - /app/.next/cache:size=64m,noexec,nosuid,nodev,uid=10001,gid=10001
+    # Volumen opcional para telemetría persistente: ver README, apartado "Volumen de datos".
+    # volumes:
+    #   - ./data:/app/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 0.5
+    mem_limit: 384m
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    # borde: interna, solo para cloudflared. salida: para consultar Open-Meteo.
+    networks:
+      - borde
+      - salida
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.2
+    command: ["tunnel", "--no-autoupdate", "run"]
+    # TUNNEL_TOKEN: lo escribes tú en el servidor; nunca va en el repositorio.
+    env_file:
+      - config/cloudflared.secretos.env
+    depends_on:
+      portfolio:
+        condition: service_healthy
+    networks:
+      borde:
+        ipv4_address: 172.31.251.10
+      salida: {}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 0.25
+    mem_limit: 128m
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
+
+networks:
+  # Solo entre cloudflared y el portafolio; sin salida a Internet.
+  borde:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.31.251.0/24
+  salida: {}

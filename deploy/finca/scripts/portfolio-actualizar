@@ -1,0 +1,54 @@
+#!/bin/bash
+# Actualiza el portafolio a la última imagen que publicó el CI (etiqueta "latest", que solo se
+# mueve cuando el CI de main pasa) y vuelve a la anterior si la nueva no llega a estar sana.
+# Lo ejecuta portfolio-actualizar.timer cada 5 minutos.
+#
+# La versión en marcha queda fijada por su digest en /srv/portfolio/.env, así que siempre se
+# sabe exactamente qué imagen corre y a cuál volver.
+set -euo pipefail
+
+DIR=/srv/portfolio
+REPOSITORIO="${PORTFOLIO_REPOSITORIO:-ghcr.io/misterretr0/portfolio-revista-aurea}"
+ESPERA=120
+
+registrar() { logger -t portfolio-actualizar "$*"; echo "$*"; }
+
+# Una sola ejecución a la vez.
+exec 9>/run/portfolio-actualizar.lock
+flock -n 9 || exit 0
+
+cd "$DIR"
+touch .env
+
+levantar() { docker compose up -d --wait --wait-timeout "$ESPERA" portfolio; }
+
+fijar() {
+  sed -i '/^PORTFOLIO_IMAGE=/d' .env
+  printf 'PORTFOLIO_IMAGE=%s\n' "$1" >>.env
+}
+
+actual=$(sed -n 's/^PORTFOLIO_IMAGE=//p' .env)
+
+docker pull -q "$REPOSITORIO:latest" >/dev/null
+nueva=$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$REPOSITORIO:latest" \
+  | grep -m1 "^$REPOSITORIO@")
+
+if [ "$nueva" = "$actual" ]; then
+  exit 0
+fi
+
+fijar "$nueva"
+if levantar; then
+  registrar "Actualizado a $nueva"
+  docker image prune -f >/dev/null
+  exit 0
+fi
+
+if [ -z "$actual" ] || [[ "$actual" != *@sha256:* ]]; then
+  registrar "La versión $nueva no arrancó sana y no hay una anterior fijada a la que volver"
+  exit 1
+fi
+registrar "La versión $nueva no arrancó sana; se vuelve a $actual"
+fijar "$actual"
+levantar
+exit 1

@@ -1,0 +1,11 @@
+[Unit]
+Description=Portafolio: buscar versiones nuevas cada 5 minutos
+
+[Timer]
+# Escalonado con el de Cafetección (OnBootSec=5min).
+OnBootSec=7min
+OnUnitActiveSec=5min
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

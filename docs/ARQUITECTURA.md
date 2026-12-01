@@ -1,7 +1,7 @@
 # Arquitectura
 
 ## Stack
-Next.js 15 (App Router) + React 19 + TypeScript estricto, CSS Modules con variables CSS, zod para validación. Sin Tailwind ni librerías de animación. Fuentes con `next/font/google`: Space Grotesk, Inter, JetBrains Mono y Special Elite. Despliegue objetivo: Vercel.
+Next.js 15 (App Router) + React 19 + TypeScript estricto, CSS Modules con variables CSS, zod para validación. Sin Tailwind ni librerías de animación. Fuentes con `next/font/google`: Space Grotesk, Inter, JetBrains Mono y Special Elite. Despliegue principal: contenedor Docker (Next.js `output: "standalone"`) en el servidor `finca` detrás de un Cloudflare Tunnel propio; Vercel queda como alternativa. Ver `deploy/finca/README.md`.
 
 ## Carpetas
 - `src/app`: `layout.tsx`, `page.tsx`, `globals.css` (tokens), `robots.ts`, `sitemap.ts`, `opengraph-image.tsx`, `not-found.tsx` y `api/*`.
@@ -27,7 +27,7 @@ Solo MoodProvider, MoodDial, AmbientCanvas, ChapterNav, ProjectsBoard (diálogo)
 | `POST /api/contact` | zod, honeypot, rate-limit 5/10 min por hash de IP, reenvío a `CONTACT_WEBHOOK_URL` o 202 `{ delivered: false }`. |
 
 ## Telemetría
-Cliente: `sendBeacon` con respaldo `fetch(..., { keepalive: true })`, envío por lotes al pasar a `hidden`, respeta Do Not Track y usa un `sid` aleatorio en `sessionStorage`. Servidor: `TelemetryStore` en memoria (más volcado JSONL en `.data/` solo en desarrollo). Para producción implementa la interfaz con Vercel KV, Upstash o Postgres (stub documentado en `src/lib/telemetry-store.ts`); la memoria de una función serverless no persiste entre instancias.
+Cliente: `sendBeacon` con respaldo `fetch(..., { keepalive: true })`, envío por lotes al pasar a `hidden`, respeta Do Not Track y usa un `sid` aleatorio en `sessionStorage`. Servidor: `TelemetryStore` en memoria (más volcado JSONL en `.data/` solo en desarrollo). En `finca` el proceso es único y de larga vida, así que la memoria basta (se pierde al reiniciar; hay un volumen opcional documentado en `deploy/finca/README.md`). En Vercel implementa la interfaz con Vercel KV, Upstash o Postgres (stub en `src/lib/telemetry-store.ts`); la memoria de una función serverless no persiste entre instancias.
 
 ## Cómo actualizar contenido
 Edita `src/content/*.ts`. Los pendientes se escriben `[[POR CONFIRMAR: …]]` y se renderizan con estilo de galerada. El proyecto en proceso está en `projects.ts` (`id: "en-proceso"`, campos `stage`, `progress`, `stages`).
@@ -51,3 +51,10 @@ function doPost(e) {
 
 ## CI
 `.github/workflows/ci.yml` (Node 22): `npm ci`, lint, typecheck, tokens:check y build. `lighthouse.yml` es manual.
+
+## Despliegue en finca
+- Imagen: `Dockerfile` multi-etapa sobre `node:22-alpine`; el runner usa solo `.next/standalone`, `.next/static` y `public`, con usuario 10001 sin privilegios.
+- Publicación: `.github/workflows/imagen.yml` construye y sube `:latest` y `:sha-<corto>` a ghcr.io cuando el CI de `main` termina bien.
+- Servidor: `deploy/finca/` (Compose con `portfolio` + `cloudflared`, sin puertos publicados; script y timer de actualización con vuelta atrás por digest).
+- Sonda: `GET /api/healthz` devuelve `{ ok: true }` sin caché.
+- Cabeceras: `src/lib/geo-headers.ts` lee `cf-iplatitude`/`cf-iplongitude`/`cf-ipcity` (Managed Transform de Cloudflare) y después `x-vercel-ip-*`. `src/lib/hash.ts` usa `cf-connecting-ip`, de fiar solo porque el único camino al contenedor es cloudflared.
