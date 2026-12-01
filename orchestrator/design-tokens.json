@@ -1,0 +1,84 @@
+{
+  "$comment": "Fuente única de tokens. globals.css refleja estos valores; verifica con `npm run tokens:check`.",
+  "phi": 1.618,
+  "fibonacci": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    13,
+    21,
+    34,
+    55,
+    89
+  ],
+  "goldenSplit": {
+    "major": 61.8,
+    "minor": 38.2
+  },
+  "typeScale": {
+    "base": 16,
+    "steps": {
+      "0": "1rem",
+      "1": "1.618rem",
+      "2": "2.618rem",
+      "3": "4.236rem",
+      "4": "6.854rem"
+    }
+  },
+  "durationsMs": [
+    89,
+    144,
+    233,
+    377,
+    610,
+    987
+  ],
+  "staggerMs": [
+    55,
+    89
+  ],
+  "breakpoints": {
+    "sm": 377,
+    "md": 610,
+    "lg": 987,
+    "xl": 1597
+  },
+  "fonts": {
+    "display": "Space Grotesk",
+    "text": "Inter",
+    "mono": "JetBrains Mono",
+    "accent": "Special Elite"
+  },
+  "moods": {
+    "amber-day": {
+      "name": "Ámbar Cálido",
+      "bg": "#F6EBD9",
+      "ink": "#24150E",
+      "accent": "#E09A2B",
+      "accent2": "#7B4A2D",
+      "use": "día despejado",
+      "accentText": "#7B4A2D"
+    },
+    "liminal-green": {
+      "name": "Verde Liminal",
+      "bg": "#DCE5DA",
+      "ink": "#1D2B22",
+      "accent": "#1E7A52",
+      "accent2": "#B6E39A",
+      "use": "nublado, lluvia o niebla (niebla cafetera)",
+      "accentText": "#14593A"
+    },
+    "jazz-night": {
+      "name": "Jazz Nocturno",
+      "bg": "#120C14",
+      "ink": "#F3E6CF",
+      "accent": "#F2B544",
+      "accent2": "#FF4F79",
+      "accent3": "#3FE0D0",
+      "use": "noche y madrugada",
+      "accentText": "#F2B544"
+    }
+  }
+}

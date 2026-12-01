@@ -1,0 +1,21 @@
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-21);
+}
+
+.links li {
+  display: grid;
+  gap: var(--s-3);
+  overflow-wrap: anywhere;
+}
+
+.k {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}

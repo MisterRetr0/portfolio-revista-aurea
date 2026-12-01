@@ -1,0 +1,33 @@
+.sheet {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: var(--s-13) var(--s-21);
+}
+
+.summary {
+  cursor: pointer;
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-21);
+  margin-top: var(--s-13);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 610px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1597px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

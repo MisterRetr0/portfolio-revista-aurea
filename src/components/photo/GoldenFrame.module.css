@@ -1,0 +1,75 @@
+.frame {
+  margin: 0;
+  contain: layout paint;
+}
+
+.box {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.horizontal .box {
+  aspect-ratio: 1.618 / 1;
+}
+
+.vertical .box {
+  aspect-ratio: 1 / 1.618;
+  max-width: 24rem;
+}
+
+.svg,
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.air {
+  fill: var(--accent);
+  opacity: 0.16;
+}
+
+.guide line {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 14 12;
+  opacity: 0.4;
+}
+
+.spiral {
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 4;
+  opacity: 0.8;
+}
+
+.subject {
+  fill: none;
+  stroke: var(--accent-text);
+  stroke-width: 5;
+}
+
+.dot {
+  fill: var(--accent-text);
+}
+
+.border {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  opacity: 0.3;
+}
+
+.caption {
+  margin-top: var(--s-8);
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+  line-height: 1.5;
+  max-width: 48ch;
+}

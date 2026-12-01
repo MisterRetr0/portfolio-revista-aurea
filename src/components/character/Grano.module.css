@@ -1,0 +1,104 @@
+.grano {
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.fill {
+  fill: currentColor;
+}
+
+.hose {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.glove circle {
+  fill: #fffaf0;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.crease {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.eyeWhite {
+  fill: #fffaf0;
+}
+
+.smile {
+  fill: none;
+  stroke: #fffaf0;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.band {
+  fill: var(--accent);
+}
+
+.sway {
+  transform-origin: 100px 250px;
+  transform-box: view-box;
+  animation: sway 2.584s ease-in-out infinite alternate;
+}
+
+.wave {
+  transform-origin: 146px 146px;
+  transform-box: view-box;
+  animation: wave 1.597s ease-in-out infinite alternate;
+}
+
+.eyes {
+  transform-origin: 100px 140px;
+  transform-box: view-box;
+  animation: blink 4.181s infinite;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes wave {
+  from {
+    transform: rotate(-8deg);
+  }
+
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sway,
+  .wave,
+  .eyes {
+    animation: none;
+  }
+}

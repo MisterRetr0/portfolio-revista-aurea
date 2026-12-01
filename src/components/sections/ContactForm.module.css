@@ -1,0 +1,72 @@
+.form {
+  display: grid;
+  gap: var(--s-21);
+  max-width: 38rem;
+}
+
+.field {
+  display: grid;
+  gap: var(--s-5);
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  font-family: var(--f-text);
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  padding: var(--s-13);
+  min-height: 2.75rem;
+  width: 100%;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-21);
+}
+
+.send {
+  appearance: none;
+  min-height: 2.75rem;
+  padding: 0 var(--s-34);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.alt {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+}
+
+.msg {
+  margin: 0;
+  min-height: 1.5em;
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+}

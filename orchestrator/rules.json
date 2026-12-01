@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "rules": [
+    { "id": "layout-golden-split", "context": ["layout"], "rule": "Divide cada pliego en 61.8% / 38.2% (grid-template-columns: 1.618fr 1fr), invirtiendo el orden en pliegos alternos.", "rationale": "Mantiene jerarquía clara y ritmo editorial.", "tokens": ["phi", "goldenSplit"] },
+    { "id": "layout-fibonacci-spacing", "context": ["layout", "component"], "rule": "Todo espaciado sale de la serie Fibonacci (--s-1 … --s-89); no uses valores arbitrarios.", "rationale": "Proporción coherente entre componentes.", "tokens": ["fibonacci"] },
+    { "id": "layout-mobile-first", "context": ["layout"], "rule": "Diseña móvil primero y expande en 377, 610, 987 y 1597 px.", "rationale": "Breakpoints Fibonacci unifican la lógica responsive.", "tokens": ["breakpoints"] },
+    { "id": "layout-nav-adaptive", "context": ["layout", "component"], "rule": "Barra inferior con 5 chapas en móvil; índice lateral vertical con folios desde 987 px.", "rationale": "Alcance del pulgar en móvil, lectura de revista en escritorio.", "tokens": ["breakpoints"] },
+    { "id": "layout-content-visibility", "context": ["layout"], "rule": "Usa content-visibility: auto en pliegos inferiores y contain: layout paint en tarjetas.", "rationale": "Reduce trabajo de render fuera de pantalla.", "tokens": [] },
+    { "id": "type-scale-phi", "context": ["typography"], "rule": "La escala tipográfica es 16px × φ^n con clamp() fluido en tamaños grandes.", "rationale": "Jerarquía proporcional.", "tokens": ["typeScale", "phi"] },
+    { "id": "type-max-fonts", "context": ["typography"], "rule": "Máximo 3 fuentes visibles por pliego.", "rationale": "Evita ruido tipográfico.", "tokens": ["fonts"] },
+    { "id": "type-roles", "context": ["typography"], "rule": "Space Grotesk para títulos, Inter para párrafos (max-width 62ch), JetBrains Mono para datos y etiquetas, Special Elite solo en notas del editor, fechas de capítulo y sellos.", "rationale": "Cada fuente con un rol único.", "tokens": ["fonts"] },
+    { "id": "type-swap", "context": ["typography"], "rule": "Fuentes con display: swap y subconjunto latin.", "rationale": "Evita bloqueo de render.", "tokens": [] },
+    { "id": "motion-transform-opacity", "context": ["motion"], "rule": "Anima solo transform y opacity; nunca box-shadow, filter, width, height, top o left.", "rationale": "Mantiene 120+ FPS sin layout ni paint.", "tokens": [] },
+    { "id": "motion-durations", "context": ["motion"], "rule": "Duraciones de la serie 89, 144, 233, 377, 610, 987 ms; stagger de 55 u 89 ms.", "rationale": "Ritmo coherente con Fibonacci.", "tokens": ["durationsMs", "staggerMs"] },
+    { "id": "motion-single-raf", "context": ["motion"], "rule": "Un único bucle requestAnimationFrame compartido con delta time; se pausa con document.hidden y fuera de viewport.", "rationale": "Un solo planificador, sin trabajo oculto.", "tokens": [] },
+    { "id": "motion-reduced", "context": ["motion", "component"], "rule": "Respeta prefers-reduced-motion: frame estático y sin bamboleo.", "rationale": "Accesibilidad vestibular.", "tokens": [] },
+    { "id": "motion-reveal-io", "context": ["motion", "layout"], "rule": "Revela secciones con IntersectionObserver y clases CSS, no con listeners de scroll.", "rationale": "Sin lecturas de layout en scroll.", "tokens": [] },
+    { "id": "color-contrast-aa", "context": ["color"], "rule": "Contraste AA mínimo (4.5:1 texto, 3:1 UI) en cada mood.", "rationale": "Legibilidad en los tres moods.", "tokens": ["moods"] },
+    { "id": "color-mood-by-attribute", "context": ["color"], "rule": "El mood se cambia con data-mood en <html> y variables CSS; nunca re-renderizar árboles para cambiar color.", "rationale": "Cambio de mood barato.", "tokens": ["moods"] },
+    { "id": "color-neon-subtle", "context": ["color"], "rule": "En jazz-night el neón (rosa y turquesa) es acento sutil, no fondo ni texto largo.", "rationale": "Conserva el contraste y la calma.", "tokens": ["moods"] },
+    { "id": "photo-golden-frame", "context": ["photo"], "rule": "Marcos fotográficos en razón 1:1.618, vertical u horizontal.", "rationale": "Coherencia con el pliego.", "tokens": ["phi"] },
+    { "id": "photo-subject-intersection", "context": ["photo"], "rule": "Coloca el sujeto en una intersección áurea (38.2 / 61.8) y deja zona de aire hacia la mirada.", "rationale": "Composición equilibrada.", "tokens": ["goldenSplit"] },
+    { "id": "component-server-first", "context": ["component"], "rule": "Componentes como Server Components por defecto; cliente solo si hay estado, efectos o eventos.", "rationale": "Menos JS en la primera carga (< 120 KB gz).", "tokens": [] },
+    { "id": "component-accessible", "context": ["component"], "rule": "Foco visible, navegación por teclado, dialog/details nativos y roles ARIA correctos.", "rationale": "Accesibilidad por defecto.", "tokens": [] },
+    { "id": "component-placeholders", "context": ["component", "photo"], "rule": "Todo dato no confirmado se muestra como [[POR CONFIRMAR: …]] con estilo de galerada.", "rationale": "Nunca inventar datos.", "tokens": [] }
+  ]
+}

@@ -1,0 +1,143 @@
+.case {
+  padding: var(--s-21);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-21);
+  align-items: flex-start;
+  margin-bottom: var(--s-21);
+}
+
+.kicker {
+  margin: 0 0 var(--s-5);
+  font-family: var(--f-accent);
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+}
+
+.title {
+  font-size: var(--t-2);
+}
+
+.close {
+  appearance: none;
+  min-height: 2.75rem;
+  padding: 0 var(--s-21);
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cols {
+  display: grid;
+  gap: var(--s-34);
+}
+
+.block {
+  margin-bottom: var(--s-21);
+}
+
+.h {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: var(--s-8);
+  font-weight: 500;
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.2em;
+  max-width: var(--measure);
+}
+
+.list li {
+  margin-bottom: var(--s-5);
+}
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+}
+
+.chips li {
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  border: 1px solid var(--line);
+  padding: var(--s-3) var(--s-8);
+  border-radius: 3px;
+}
+
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-small);
+  counter-reset: st;
+}
+
+.stages li {
+  counter-increment: st;
+  border: 1px dashed var(--line);
+  padding: var(--s-3) var(--s-8);
+  border-radius: 3px;
+}
+
+.stages li::before {
+  content: counter(st) ". ";
+}
+
+.stages li[data-current="true"] {
+  border: 2px solid var(--accent-text);
+  color: var(--accent-text);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: var(--s-3);
+  height: var(--s-13);
+  margin: var(--s-8) 0;
+  max-width: 21rem;
+}
+
+.bar span {
+  background: var(--line);
+}
+
+.bar span[data-on="true"] {
+  background: var(--accent-text);
+}
+
+.note {
+  font-family: var(--f-accent);
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+}
+
+@media (min-width: 987px) {
+  .case {
+    padding: var(--s-34);
+  }
+
+  .cols {
+    grid-template-columns: 1.618fr 1fr;
+    align-items: start;
+  }
+}
