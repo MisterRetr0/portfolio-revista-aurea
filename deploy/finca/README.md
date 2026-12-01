@@ -49,13 +49,13 @@ SSL/TLS → Overview → modo **Full**. SSL/TLS → Edge Certificates → activa
 Copia la carpeta (PowerShell, desde la raíz del repo; `finca` es el nombre en Tailscale):
 
 ```powershell
-scp -r deploy/finca finca:/tmp/portfolio-finca
+scp -r deploy/finca operador@finca:/tmp/portfolio-finca
 ```
 
 Entra al servidor:
 
 ```powershell
-ssh finca
+ssh operador@finca
 ```
 
 Crea la estructura (bash):
@@ -138,11 +138,11 @@ Consumo (límites: portafolio 0,5 CPU / 384 MB; cloudflared 0,25 CPU / 128 MB):
 sudo docker stats --no-stream
 ```
 
-Aislamiento de Cafetección (ninguno de los dos nombres debe resolverse; los dos comandos deben fallar):
+Aislamiento de Cafetección (los dos deben imprimir `aislado`):
 
 ```bash
-sudo docker exec portfolio-portfolio-1 getent hosts app
-sudo docker exec portfolio-portfolio-1 getent hosts db
+sudo docker exec portfolio-portfolio-1 node -e "require('dns').lookup('app',e=>{console.log(e?'aislado':'VISIBLE');process.exit(e?0:1)})"
+sudo docker exec portfolio-portfolio-1 node -e "require('dns').lookup('db',e=>{console.log(e?'aislado':'VISIBLE');process.exit(e?0:1)})"
 ```
 
 Ubicación: abre `https://camilojimenez.dev/api/mood` en el navegador; con la transformación activa debe traer `"source":"weather"` y tu ciudad.
