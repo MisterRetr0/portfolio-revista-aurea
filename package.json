@@ -26,5 +26,10 @@
     "eslint-config-next": "15.5.29",
     "typescript": "~5.9.2"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "postcss": "^8.5.34"
+  }
 }
