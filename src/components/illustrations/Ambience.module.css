@@ -1,0 +1,128 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.smoke,
+.lamps {
+  display: none;
+}
+
+:global([data-mood="liminal-green"]) .smoke {
+  display: block;
+}
+
+:global([data-mood="jazz-night"]) .lamps {
+  display: block;
+}
+
+.smoke span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  opacity: 0.22;
+}
+
+.s1 {
+  width: 70%;
+  height: 70%;
+  left: -15%;
+  bottom: -25%;
+}
+
+.s2 {
+  width: 55%;
+  height: 60%;
+  right: -10%;
+  top: -15%;
+  opacity: 0.14;
+  animation: breathe 8s ease-in-out infinite alternate;
+}
+
+.s3 {
+  width: 45%;
+  height: 45%;
+  left: 30%;
+  top: 30%;
+  opacity: 0.1;
+}
+
+.lamps {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 45%;
+}
+
+.cord {
+  stroke: var(--ink);
+  stroke-width: 0.25;
+  opacity: 0.5;
+}
+
+.bulb {
+  fill: var(--accent);
+}
+
+.halo {
+  animation: pulse 6s ease-in-out infinite alternate;
+}
+
+/* Line boil de las lámparas: tres contornos alternando con opacity a 8 fps */
+.ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.35;
+  opacity: 0;
+  animation: boil 375ms steps(1, end) infinite;
+}
+
+.r2 {
+  animation-delay: -125ms;
+}
+
+.r3 {
+  animation-delay: -250ms;
+}
+
+@keyframes boil {
+  0% {
+    opacity: 1;
+  }
+
+  33.33% {
+    opacity: 0;
+  }
+}
+
+@keyframes breathe {
+  from {
+    opacity: 0.05;
+  }
+
+  to {
+    opacity: 0.22;
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.55;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s2,
+  .halo,
+  .ring {
+    animation: none;
+  }
+}

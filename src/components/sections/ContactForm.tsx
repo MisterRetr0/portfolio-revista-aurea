@@ -91,7 +91,7 @@ export function ContactForm({ email }: { email: string }) {
         <button type="submit" className={styles.send} disabled={status === "sending"}>
           {status === "sending" ? "Enviando…" : "Enviar mensaje"}
         </button>
-        <a href={mailto} className={styles.alt}>
+        <a href={mailto} className="hand">
           o escribir por correo
         </a>
       </div>
@@ -99,7 +99,7 @@ export function ContactForm({ email }: { email: string }) {
         {status === "sent" && "Mensaje enviado. Gracias."}
         {status === "queued" && (
           <>
-            El envío automático no está configurado todavía. <a href={mailto}>Escríbeme por correo</a> con tu mensaje.
+            El envío automático no está configurado todavía. <a className="hand" href={mailto}>Escríbeme por correo</a> con tu mensaje.
           </>
         )}
         {status === "error" && error}

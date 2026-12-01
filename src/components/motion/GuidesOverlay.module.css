@@ -1,0 +1,29 @@
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 150;
+  pointer-events: none;
+}
+
+.box {
+  position: absolute;
+  overflow: visible;
+}
+
+.box line,
+.rect,
+.spiral {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.rect {
+  opacity: 0.5;
+}
+
+.spiral {
+  stroke-width: 2px;
+}

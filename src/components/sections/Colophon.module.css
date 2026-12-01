@@ -1,21 +1,16 @@
 .colophon {
-  padding: var(--s-55) var(--s-21);
+  padding: var(--s-89) var(--s-21);
   display: grid;
   gap: var(--s-34);
 }
 
 .title {
-  font-size: var(--t-2);
+  font-size: var(--fs-head);
 }
 
 .sub {
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent-text);
+  font-size: var(--fs-body);
   margin-bottom: var(--s-8);
-  font-weight: 500;
 }
 
 .cols {
@@ -23,11 +18,18 @@
   gap: var(--s-34);
 }
 
+.colophon p {
+  font-size: var(--fs-small);
+}
+
 .small {
   margin: 0;
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
   color: var(--ink-soft);
+}
+
+.colophon code {
+  font-family: inherit;
+  font-weight: 700;
 }
 
 @media (min-width: 610px) {
@@ -42,6 +44,7 @@
   }
 
   .cols {
-    grid-template-columns: 1fr 1.618fr;
+    grid-template-columns: 1.618fr 1fr;
+    gap: var(--s-55);
   }
 }

@@ -1,27 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk, Special_Elite } from "next/font/google";
+import { Anton, Instrument_Serif, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { MoodProvider } from "@/components/mood/MoodProvider";
-import { Masthead } from "@/components/magazine/Masthead";
-import { ChapterNav } from "@/components/magazine/ChapterNav";
+import { SiteNav } from "@/components/nav/SiteNav";
 import { RevealController } from "@/components/magazine/RevealController";
 import { TelemetryRoot } from "@/components/magazine/TelemetryRoot";
+import { MotionRoot } from "@/components/motion/MotionRoot";
+import { CornerMeta } from "@/components/motion/CornerMeta";
+import { GloveCursor } from "@/components/motion/GloveCursor";
+import { GuidesGate } from "@/components/motion/GuidesGate";
+import { Iris } from "@/components/motion/Iris";
 
-const display = Space_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-display" });
-const text = Inter({ subsets: ["latin"], display: "swap", variable: "--font-text" });
-const mono = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-mono" });
-const accent = Special_Elite({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-accent" });
+/* Tres familias, cada una con su oficio (ver orchestrator/rules.json). */
+const head = Anton({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-head" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap", variable: "--font-serif" });
+const sans = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "700"], display: "swap", variable: "--font-sans" });
 
 const siteUrl = process.env.SITE_URL || "https://camilojimenez.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Camilo Jiménez Loaiza · Revista Áurea",
+  title: "Camilo Jiménez Loaiza, Revista Áurea",
   description:
-    "Portafolio editorial de Camilo Jiménez Loaiza: ingeniero de sistemas, proyectos, datos, software y automatización con agentes. Hacia las redes neuronales y la neurociencia.",
+    "Portafolio de Camilo Jiménez Loaiza, ingeniero de sistemas en Pereira. Proyectos de datos, software y automatización con agentes, y mi camino hacia las redes neuronales y la neurociencia.",
   openGraph: {
-    title: "Camilo Jiménez Loaiza · Revista Áurea",
-    description: "Ingeniero de Sistemas · Proyectos · Datos · Software · Automatización con agentes",
+    title: "Camilo Jiménez Loaiza, Revista Áurea",
+    description: "Ingeniero de sistemas en Pereira. Proyectos de datos, software y automatización con agentes.",
     type: "website",
     locale: "es_CO",
   },
@@ -31,13 +35,13 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6EBD9" },
-    { media: "(prefers-color-scheme: dark)", color: "#120C14" },
+    { media: "(prefers-color-scheme: light)", color: "#EADBB8" },
+    { media: "(prefers-color-scheme: dark)", color: "#060A24" },
   ],
 };
 
 /* Aplica data-js y el mood guardado antes de pintar (evita parpadeo). */
-const bootScript = `try{var d=document.documentElement;d.setAttribute('data-js','');var m=localStorage.getItem('aurea:mood');if(m==='amber-day'||m==='liminal-green'||m==='jazz-night'){d.setAttribute('data-mood',m)}}catch(e){}`;
+const bootScript = `try{var d=document.documentElement;d.setAttribute('data-js','');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&!sessionStorage.getItem('aurea:iris'))d.setAttribute('data-iris','');if(!rm&&matchMedia('(pointer: fine)').matches)d.setAttribute('data-glove','');var m=localStorage.getItem('aurea:mood');if(m==='amber-day'||m==='liminal-green'||m==='jazz-night'){d.setAttribute('data-mood',m)}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -45,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="es"
       data-mood="amber-day"
       suppressHydrationWarning
-      className={`${display.variable} ${text.variable} ${mono.variable} ${accent.variable}`}
+      className={`${head.variable} ${serif.variable} ${sans.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
@@ -55,9 +59,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Saltar al contenido
         </a>
         <MoodProvider>
-          <Masthead />
-          <ChapterNav />
+          <div className="halftone" aria-hidden="true" />
+          <div className="grain" aria-hidden="true" />
+          <Iris />
+          <SiteNav />
           <main id="contenido">{children}</main>
+          <CornerMeta />
+          <GloveCursor />
+          <GuidesGate />
+          <MotionRoot />
           <RevealController />
           <TelemetryRoot />
         </MoodProvider>

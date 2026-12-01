@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import type { ProjectCase as ProjectData } from "@/types";
 import { track } from "@/lib/telemetry-client";
 import { Galerada } from "@/components/magazine/Galerada";
+import { GoldenFrame } from "@/components/photo/GoldenFrame";
+import { FRAMINGS, subjectOf } from "@/components/photo/framings";
 import { ProjectCase } from "./ProjectCase";
 import styles from "./Projects.module.css";
 
@@ -25,37 +27,47 @@ export function ProjectsBoard({ projects }: { projects: ProjectData[] }) {
 
   return (
     <>
-      <ul className={styles.grid}>
-        {projects.map((p, i) => (
-          <li key={p.id} className={`${styles.cell} ${i === 0 ? styles.wide : ""}`} data-reveal style={{ "--i": i } as React.CSSProperties}>
-            <article className={styles.card} data-status={p.status}>
-              <p className={styles.kicker}>{p.kicker}</p>
-              <h3 className={styles.title}>{p.title}</h3>
-              <p className={styles.summary}>{p.summary}</p>
-              <p className={styles.status}>
-                <span className={styles.dot} aria-hidden="true" />
-                {p.statusLabel}
-                {p.stage ? ` · ${p.stage}` : ""}
+      <ol className={styles.list}>
+        {projects.map((p, i) => {
+          const s = subjectOf(FRAMINGS[p.framing]);
+          const inverted = i % 2 === 1;
+          return (
+            <li
+              key={p.id}
+              className={`${styles.pliego} ${inverted ? styles.inverted : ""}`}
+              data-guide
+              style={{ "--sx": s.x / 100, "--sy": s.y / 100 } as React.CSSProperties}
+            >
+              <p className={styles.num} aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
               </p>
-              {p.progress !== undefined && (
-                <div className={styles.bar} role="img" aria-label={`Avance de ejemplo: ${Math.round(p.progress * 100)} %`}>
-                  <span style={{ transform: `scaleX(${p.progress})` }} />
-                </div>
-              )}
-              <ul className={styles.chips}>
-                {p.stack.slice(0, 4).map((s) => (
-                  <li key={s}>
-                    <Galerada text={s} />
-                  </li>
-                ))}
-              </ul>
-              <button type="button" className={styles.open} onClick={() => open(p)} aria-haspopup="dialog">
-                Abrir caso de estudio<span className="sr-only">: {p.title}</span>
-              </button>
-            </article>
-          </li>
-        ))}
-      </ul>
+              <div className={styles.info}>
+                <h3 className={styles.title}>{p.title}</h3>
+                <p className={styles.sub}>{p.kicker}</p>
+                <p className={styles.summary}>{p.summary}</p>
+                <p className={styles.stack}>
+                  {p.stack.slice(0, 6).map((item, k, arr) => (
+                    <span key={item}>
+                      <Galerada text={item} />
+                      {k < arr.length - 1 ? ", " : "."}
+                    </span>
+                  ))}
+                </p>
+                <p className={styles.status}>
+                  {p.statusLabel}
+                  {p.stage ? `, etapa ${p.stage.toLowerCase()}` : ""}.
+                </p>
+                <button type="button" className={`${styles.open} hand`} onClick={() => open(p)} aria-haspopup="dialog">
+                  Leer el caso<span className="sr-only">: {p.title}</span>
+                </button>
+              </div>
+              <div className={styles.frame}>
+                <GoldenFrame framing={p.framing} parallax />
+              </div>
+            </li>
+          );
+        })}
+      </ol>
 
       <dialog
         ref={dialogRef}

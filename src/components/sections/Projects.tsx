@@ -4,7 +4,14 @@ import { ProjectsBoard } from "./ProjectsBoard";
 
 export function Projects() {
   return (
-    <Spread id="proyectos" folio="03" kicker="Casos de estudio" title="Cuatro proyectos, contados con método" below>
+    <Spread
+      id="proyectos"
+      title={
+        <>
+          Proyectos <em>en los que trabajé</em>
+        </>
+      }
+    >
       <ProjectsBoard projects={projects} />
     </Spread>
   );

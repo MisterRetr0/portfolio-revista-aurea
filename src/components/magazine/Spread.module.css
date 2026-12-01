@@ -1,32 +1,17 @@
 .spread {
-  padding: var(--s-55) var(--s-21);
+  padding: var(--s-89) var(--s-21);
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 0;
 }
 
-.head {
-  display: grid;
-  gap: var(--s-8);
-  margin-bottom: var(--s-34);
-}
-
-.folio {
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
-  letter-spacing: 0.16em;
-  color: var(--accent-text);
-}
-
-.kicker {
-  font-family: var(--f-accent);
-  font-size: var(--t-0);
-  color: var(--ink-soft);
+.alt {
+  background: var(--bg-2);
 }
 
 .title {
-  font-size: var(--t-3);
-  font-weight: 700;
-  max-width: 14ch;
+  font-size: var(--fs-head);
+  max-width: 16ch;
+  margin-bottom: var(--s-55);
 }
 
 .grid {
@@ -50,21 +35,9 @@
     padding: var(--s-89) var(--s-55);
   }
 
-  .grid {
+  .two {
     grid-template-columns: 1.618fr 1fr;
     gap: var(--s-55);
     align-items: start;
-  }
-
-  .inverted {
-    grid-template-columns: 1fr 1.618fr;
-  }
-
-  .inverted .major {
-    order: 2;
-  }
-
-  .inverted .minor {
-    order: 1;
   }
 }

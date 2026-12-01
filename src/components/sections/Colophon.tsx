@@ -1,11 +1,12 @@
 import { colophon } from "@/content/profile";
 import { ContactSheet } from "@/components/photo/ContactSheet";
+import { MoodStatus } from "@/components/mood/MoodStatus";
 import styles from "./Colophon.module.css";
 
 export function Colophon() {
   return (
-    <footer className={`${styles.colophon} below-fold`} aria-labelledby="colofon-t">
-      <h2 id="colofon-t" className={styles.title}>
+    <footer id="colofon" className={styles.colophon} aria-labelledby="colofon-t">
+      <h2 id="colofon-t" className={styles.title} data-lines>
         Colofón
       </h2>
       <div className={styles.cols}>
@@ -19,6 +20,9 @@ export function Colophon() {
           <p>
             <strong>Proporción:</strong> razón áurea (1.618), espaciado Fibonacci y encuadres 1:1.618.
           </p>
+          <p>
+            Añade <code>?guias=1</code> a la dirección para ver la cuadrícula φ y la espiral de cada pliego.
+          </p>
         </div>
         <div>
           <h3 className={styles.sub}>Privacidad de la telemetría</h3>
@@ -29,6 +33,8 @@ export function Colophon() {
             <strong>No se mide:</strong> {colophon.privacy.notMeasured.join("; ")}.
           </p>
           <p>{colophon.privacy.dnt}</p>
+          <h3 className={styles.sub}>Mood</h3>
+          <MoodStatus />
         </div>
       </div>
       <ContactSheet />

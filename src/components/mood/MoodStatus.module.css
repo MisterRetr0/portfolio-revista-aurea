@@ -1,0 +1,38 @@
+.wrap {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.wrap p {
+  margin: 0;
+}
+
+.status,
+.error {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-5) var(--s-21);
+}
+
+.link {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: var(--s-8) 0;
+  min-height: 2.75rem;
+  color: var(--accent-text);
+  font-size: var(--fs-small);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.link:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}

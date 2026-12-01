@@ -42,7 +42,6 @@ export interface ProjectCase {
 
 export interface PathNode {
   id: string;
-  folio: number;
   date: string;
   title: string;
   body: string;

@@ -1,21 +1,11 @@
+/* Dato por confirmar: subrayado discontinuo, mismo tamaño y familia que el texto que lo rodea */
 .galerada {
-  font-family: var(--f-mono);
-  font-size: 0.82em;
-  line-height: 1.5;
-  border: 1px dashed var(--accent-text);
-  border-radius: 3px;
-  padding: 0 var(--s-8);
-  background: var(--card);
+  border-bottom: 1px dashed var(--accent-text);
   color: var(--ink);
-  display: inline;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  background: var(--card);
 }
 
 .tag {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.8em;
   color: var(--accent-text);
   margin-right: var(--s-5);
 }

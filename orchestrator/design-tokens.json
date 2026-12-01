@@ -20,11 +20,15 @@
   "typeScale": {
     "base": 16,
     "steps": {
-      "0": "1rem",
-      "1": "1.618rem",
-      "2": "2.618rem",
-      "3": "4.236rem",
-      "4": "6.854rem"
+      "mast": "clamp(3.25rem, 10.5vw, 10rem)",
+      "num": "6rem",
+      "display": "clamp(4rem, 9vw, 8rem)",
+      "head": "clamp(2.5rem, 6vw, 4.5rem)",
+      "lead": "1.5rem",
+      "body": "1.125rem",
+      "byline": "1.375rem",
+      "nav": "0.8125rem",
+      "small": "0.875rem"
     }
   },
   "durationsMs": [
@@ -35,10 +39,6 @@
     610,
     987
   ],
-  "staggerMs": [
-    55,
-    89
-  ],
   "breakpoints": {
     "sm": 377,
     "md": 610,
@@ -46,39 +46,68 @@
     "xl": 1597
   },
   "fonts": {
-    "display": "Space Grotesk",
-    "text": "Inter",
-    "mono": "JetBrains Mono",
-    "accent": "Special Elite"
+    "head": "Anton",
+    "serif": "Instrument Serif",
+    "sans": "Space Grotesk"
   },
   "moods": {
     "amber-day": {
-      "name": "Ámbar Cálido",
-      "bg": "#F6EBD9",
-      "ink": "#24150E",
-      "accent": "#E09A2B",
-      "accent2": "#7B4A2D",
-      "use": "día despejado",
-      "accentText": "#7B4A2D"
+      "name": "Imprenta",
+      "bg": "#F2EDD4",
+      "bg2": "#CEC2AC",
+      "ink": "#1E1916",
+      "accent": "#F17237",
+      "accent2": "#BC5F35",
+      "accentText": "#B4471C",
+      "use": "día despejado"
     },
     "liminal-green": {
-      "name": "Verde Liminal",
-      "bg": "#DCE5DA",
-      "ink": "#1D2B22",
-      "accent": "#1E7A52",
-      "accent2": "#B6E39A",
-      "use": "nublado, lluvia o niebla (niebla cafetera)",
-      "accentText": "#14593A"
+      "name": "Club verde",
+      "bg": "#0B0F05",
+      "bg2": "#1B3907",
+      "mid": "#275A0A",
+      "ink": "#E4EFD6",
+      "accent": "#44A718",
+      "accent2": "#275A0A",
+      "accentText": "#76DB6B",
+      "glow": "#76DB6B",
+      "use": "nublado, lluvia o niebla (niebla cafetera)"
     },
     "jazz-night": {
-      "name": "Jazz Nocturno",
-      "bg": "#120C14",
-      "ink": "#F3E6CF",
-      "accent": "#F2B544",
-      "accent2": "#FF4F79",
-      "accent3": "#3FE0D0",
-      "use": "noche y madrugada",
-      "accentText": "#F2B544"
+      "name": "Club azul",
+      "bg": "#070808",
+      "bg2": "#1F1F2B",
+      "mid": "#343C55",
+      "ink": "#E6E8EE",
+      "accent": "#F2C230",
+      "accent2": "#256C89",
+      "accentText": "#F2C230",
+      "glow": "#F2C230",
+      "use": "noche y madrugada"
+    }
+  },
+  "fontRoles": {
+    "head": "Titulares y cabecera, siempre en mayúsculas",
+    "serif": "Acentos editoriales: una palabra en cursiva dentro del titular, firma, línea de edición, fechas y números grandes",
+    "sans": "Texto, entradillas, navegación, formularios y metadatos"
+  },
+  "fixed": {
+    "clubRojo": [
+      "#13070E",
+      "#45151A",
+      "#B64B2F",
+      "#CEA94C"
+    ],
+    "prado": {
+      "cielo": [
+        "#0651B4",
+        "#023887"
+      ],
+      "prado": [
+        "#1F743B",
+        "#0F5320"
+      ],
+      "puerta": "#F4F1E8"
     }
   }
 }

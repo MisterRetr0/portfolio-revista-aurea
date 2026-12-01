@@ -2,15 +2,15 @@ export const profile = {
   name: "Camilo Jiménez Loaiza",
   location: "Pereira, Risaralda, Colombia (Eje Cafetero)",
   headline: "Ingeniero de Sistemas",
-  tagline: "Proyectos · Datos · Software · Automatización con agentes",
+  tagline: "Proyectos, datos, software y automatización con agentes",
   horizon:
-    "Estudio ingeniería de sistemas y telecomunicaciones con la mirada puesta en las redes neuronales y la neurociencia: eso es lo que estudio y hacia dónde voy.",
+    "Estudio ingeniería de sistemas y telecomunicaciones en la Universidad Católica de Pereira. Mi interés está en las redes neuronales y la neurociencia.",
   education: [
     {
       title: "Ingeniería de Sistemas y Telecomunicaciones",
       place: "Universidad Católica de Pereira",
       years: "2022 — presente",
-      note: "Cursó el décimo y último semestre.",
+      note: "Cursé el décimo y último semestre.",
     },
     {
       title: "Bachiller Técnico en Diseño de Sitios Web",
@@ -29,12 +29,12 @@ export const profile = {
   github: "https://github.com/MisterRetr0",
   linkedin: "[[POR CONFIRMAR: URL de LinkedIn]]",
   editorNote:
-    "Esta revista se actualiza desde src/content. Lo que aún no está confirmado aparece en galerada.",
+    "Actualizo esta revista desde src/content. Lo que aún no confirmo aparece marcado como por confirmar.",
 } as const;
 
 export const colophon = {
   stack: "Next.js 15, React 19, TypeScript, CSS Modules, zod",
-  fonts: "Space Grotesk, Inter, JetBrains Mono y Special Elite (Google Fonts)",
+  fonts: "Anton para los titulares, Instrument Serif para los acentos y Space Grotesk para el texto (Google Fonts)",
   privacy: {
     measured: [
       "Vistas de página y secciones vistas",

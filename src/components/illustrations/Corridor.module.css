@@ -1,0 +1,143 @@
+.corridor {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Estado quieto (sin JS o con movimiento reducido): ya cerca de la puerta, que se ve abierta */
+.world {
+  position: absolute;
+  inset: 0;
+  transform: scale(3);
+  transform-origin: 50% 50%;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ceiling {
+  fill: var(--bg);
+}
+
+.floor {
+  fill: var(--mid);
+}
+
+.wall {
+  fill: var(--bg-2);
+}
+
+.lines line {
+  stroke: var(--ink);
+  stroke-width: 1px;
+  opacity: 0.32;
+  vector-effect: non-scaling-stroke;
+}
+
+.sideDoor {
+  fill: var(--mid);
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.9;
+}
+
+.cord {
+  stroke: var(--ink);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.6;
+}
+
+.bulb {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.back {
+  fill: var(--bg-2);
+  stroke: var(--ink);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.frame {
+  fill: var(--meadow-door);
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.meadow {
+  opacity: 1;
+}
+
+.net line {
+  stroke: var(--meadow-door);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.net circle {
+  fill: var(--club-gold);
+}
+
+.netClip {
+  transform-origin: 830px 520px;
+}
+
+.leaf rect {
+  fill: var(--meadow-door);
+  stroke: var(--ink);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.leaf {
+  transform-origin: 770px 520px;
+  transform: scaleX(0.28);
+}
+
+.knob {
+  fill: var(--ink);
+}
+
+.walker {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 9rem;
+  margin-left: -4.5rem;
+  display: none;
+}
+
+.caption {
+  position: absolute;
+  left: var(--s-21);
+  right: var(--s-21);
+  bottom: var(--s-34);
+  margin: 0 auto;
+  max-width: 34rem;
+  text-align: center;
+  padding: var(--s-8) var(--s-13);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+:global(html[data-js]) .walker {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walker {
+    display: none !important;
+  }
+}

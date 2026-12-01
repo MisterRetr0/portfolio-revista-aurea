@@ -1,7 +1,6 @@
 export const PHI = 1.618;
 export const FIB = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89] as const;
 export const DURATIONS_MS = [89, 144, 233, 377, 610, 987] as const;
-export const STAGGER_MS = [55, 89] as const;
 
 /** Porcentajes de la división áurea. */
 export const GOLDEN_MAJOR = 61.8;

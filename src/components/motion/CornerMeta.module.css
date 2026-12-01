@@ -1,0 +1,29 @@
+.scroll,
+.count {
+  position: fixed;
+  bottom: var(--s-21);
+  z-index: 40;
+  margin: 0;
+  pointer-events: none;
+  color: var(--ink);
+}
+
+.scroll {
+  left: var(--s-21);
+  font-family: var(--f-sans);
+  font-size: var(--fs-nav);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: opacity var(--d-377) var(--ease);
+}
+
+.scroll[data-hidden="true"] {
+  opacity: 0;
+}
+
+.count {
+  right: var(--s-21);
+  font-family: var(--f-serif);
+  font-size: var(--fs-byline);
+  font-variant-numeric: tabular-nums;
+}

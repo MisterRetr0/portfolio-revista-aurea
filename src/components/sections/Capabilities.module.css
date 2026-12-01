@@ -1,76 +1,19 @@
-.chips {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--s-34);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-8);
-}
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-8);
-  font-family: var(--f-mono);
-  font-size: 0.9rem;
-  border: 1px solid var(--ink);
-  padding: var(--s-5) var(--s-13);
-  border-radius: 3px;
-  background: var(--card);
-}
-
-.learning {
-  font-family: var(--f-accent);
-  font-size: 0.75rem;
-  color: var(--accent-text);
-  border: 1px solid var(--accent-text);
-  padding: 0 var(--s-5);
-  border-radius: 2px;
-  transform: rotate(-2deg);
-}
-
 .h {
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  margin-bottom: var(--s-13);
-  font-weight: 500;
+  font-size: var(--fs-body);
+  margin-bottom: var(--s-8);
 }
 
-.langs {
+.core {
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+  max-width: 34rem;
+  margin: 0 0 var(--s-34);
+}
+
+.list {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
   display: grid;
-  gap: var(--s-13);
-}
-
-.langs li {
-  display: grid;
-  grid-template-columns: 5.5rem 1fr auto;
-  align-items: center;
-  gap: var(--s-13);
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
-}
-
-.seg {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: var(--s-3);
-  height: var(--s-13);
-}
-
-.seg i {
-  background: var(--line);
-}
-
-.seg i[data-on="true"] {
-  background: var(--accent-text);
-}
-
-.level {
-  font-weight: 700;
+  gap: var(--s-5);
 }

@@ -1,140 +1,84 @@
-.grid {
+.list {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+/* Cada proyecto es un pliego completo; el número y el sujeto de la imagen ocupan intersecciones φ opuestas */
+.pliego {
+  position: relative;
+  container-type: inline-size;
   display: grid;
   gap: var(--s-21);
+  padding: var(--s-55) 0;
+  border-top: 1px solid var(--line);
 }
 
-.cell {
-  min-width: 0;
-}
-
-.card {
-  height: 100%;
-  display: grid;
-  gap: var(--s-8);
-  align-content: start;
-  padding: var(--s-21);
-  background: var(--card);
-  border: 1px solid var(--line);
-  contain: layout paint;
-  transition: transform var(--d-233) var(--ease);
-}
-
-.card:hover {
-  transform: translate3d(0, -3px, 0);
-}
-
-.kicker {
+.num {
   margin: 0;
-  font-family: var(--f-accent);
-  font-size: var(--t-small);
-  color: var(--ink-soft);
+  font-family: var(--f-serif);
+  font-size: var(--fs-num);
+  line-height: 1;
+  color: var(--accent-text);
 }
 
 .title {
-  font-size: var(--t-1);
+  font-family: var(--f-head);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--fs-head);
+  line-height: 1;
+  padding-top: 0.08em;
+  margin-bottom: var(--s-13);
+}
+
+.pliego:hover .num {
+  color: var(--club-red);
+}
+
+.pliego:hover .title {
+  text-shadow: 2px 0 var(--accent-2);
+}
+
+.sub,
+.stack,
+.status {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+  margin: 0 0 var(--s-8);
 }
 
 .summary {
-  margin: 0;
-  color: var(--ink-soft);
-}
-
-.status {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--s-8);
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
-}
-
-.dot {
-  width: var(--s-8);
-  height: var(--s-8);
-  border-radius: 50%;
-  background: var(--accent-text);
-}
-
-.card[data-status="en-proceso"] .dot {
-  animation: pulse var(--d-987) ease-in-out infinite alternate;
-}
-
-@keyframes pulse {
-  from {
-    opacity: 1;
-  }
-
-  to {
-    opacity: 0.3;
-  }
-}
-
-.bar {
-  height: var(--s-8);
-  background: var(--line);
-  overflow: hidden;
-  max-width: 21rem;
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  background: var(--accent-text);
-  transform-origin: left center;
-}
-
-.chips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-5);
-  font-family: var(--f-mono);
-  font-size: 0.75rem;
-}
-
-.chips li {
-  border: 1px solid var(--line);
-  padding: var(--s-2) var(--s-8);
-  border-radius: 3px;
+  margin: 0 0 var(--s-13);
 }
 
 .open {
   appearance: none;
-  justify-self: start;
-  margin-top: var(--s-8);
+  background: none;
+  border: 0;
+  padding: var(--s-8) 0;
   min-height: 2.75rem;
-  padding: 0 var(--s-21);
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
+  color: var(--accent-text);
+  font-weight: 500;
   cursor: pointer;
 }
 
-.open:hover {
-  background: var(--ink);
-  color: var(--bg);
+.frame {
+  max-width: 38rem;
 }
 
 .dialog {
   width: min(100vw - var(--s-21), 61rem);
   max-height: 92svh;
   padding: 0;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--ink);
   background: var(--bg);
   color: var(--ink);
   overflow: auto;
 }
 
 .dialog::backdrop {
-  background: rgba(18, 12, 20, 0.62);
+  background: rgba(0, 0, 0, 0.62);
 }
 
 .dialog[open] {
@@ -153,22 +97,49 @@
   }
 }
 
-@media (min-width: 610px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .wide {
-    grid-column: 1 / -1;
-  }
-}
-
 @media (min-width: 987px) {
-  .grid {
-    grid-template-columns: 1.618fr 1fr;
+  .pliego {
+    display: block;
+    min-height: max(100svh, 58rem);
+    padding: 0;
   }
 
-  .wide {
-    grid-column: 1 / -1;
+  .info {
+    position: absolute;
+    left: 0;
+    top: 14%;
+    width: 31%;
+  }
+
+  .num {
+    position: absolute;
+    left: 38.2%;
+    top: 61.8%;
+    transform: translate(-50%, -50%);
+  }
+
+  .frame {
+    position: absolute;
+    width: 36cqw;
+    max-width: none;
+    left: calc(61.8% - var(--sx) * 36cqw);
+    top: calc(38.2% - var(--sy) * 36cqw / 1.618);
+  }
+
+  .inverted .info {
+    left: auto;
+    right: 0;
+    top: 52%;
+    width: 38%;
+  }
+
+  .inverted .num {
+    left: 61.8%;
+    top: 38.2%;
+  }
+
+  .inverted .frame {
+    left: calc(38.2% - var(--sx) * 36cqw);
+    top: calc(61.8% - var(--sy) * 36cqw / 1.618);
   }
 }

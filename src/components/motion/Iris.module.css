@@ -1,0 +1,29 @@
+.iris {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  display: none;
+}
+
+:global(html[data-iris]) .iris {
+  display: block;
+  /* Si el script de movimiento no llega a cargar, el telón se retira solo */
+  animation: out 1ms linear 4s forwards;
+}
+
+.iris svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fill {
+  fill: var(--iris);
+}
+
+@keyframes out {
+  to {
+    visibility: hidden;
+  }
+}

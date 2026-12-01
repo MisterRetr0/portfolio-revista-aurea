@@ -1,17 +1,17 @@
 # Arquitectura
 
 ## Stack
-Next.js 15 (App Router) + React 19 + TypeScript estricto, CSS Modules con variables CSS, zod para validación. Sin Tailwind ni librerías de animación. Fuentes con `next/font/google`: Space Grotesk, Inter, JetBrains Mono y Special Elite. Despliegue principal: contenedor Docker (Next.js `output: "standalone"`) en el servidor `finca` detrás de un Cloudflare Tunnel propio; Vercel queda como alternativa. Ver `deploy/finca/README.md`.
+Next.js 15 (App Router) + React 19 + TypeScript estricto, CSS Modules con variables CSS, zod para validación. Sin Tailwind ni librerías de animación. Fuentes con `next/font/google`: Anton (titulares), Instrument Serif (acentos) y Space Grotesk (texto). Movimiento con GSAP + ScrollTrigger y Lenis, cargados en un chunk aparte. Despliegue principal: contenedor Docker (Next.js `output: "standalone"`) en el servidor `finca` detrás de un Cloudflare Tunnel propio; Vercel queda como alternativa. Ver `deploy/finca/README.md`.
 
 ## Carpetas
 - `src/app`: `layout.tsx`, `page.tsx`, `globals.css` (tokens), `robots.ts`, `sitemap.ts`, `opengraph-image.tsx`, `not-found.tsx` y `api/*`.
-- `src/components`: `magazine/` (Masthead, ChapterNav, Spread, Folio, PullQuote, Galerada, Reveal/Telemetry), `sections/`, `mood/` (MoodProvider, MoodDial, AmbientCanvas), `character/Grano.tsx`, `photo/` (GoldenFrame, framings, ContactSheet).
+- `src/components`: `nav/` (SiteNav), `magazine/` (Spread, Galerada, Edition, Reveal/Telemetry), `sections/`, `mood/` (MoodProvider, MoodDial, MoodStatus), `motion/` (MotionRoot, Marquee, CornerMeta, GloveCursor, Iris, GuidesGate), `illustrations/` (Corridor, Ambience, NetLines), `character/Grano.tsx`, `photo/` (GoldenFrame, framings, spiral, ContactSheet).
 - `src/content`: único lugar con texto biográfico (`profile`, `projects`, `capabilities`, `path`).
-- `src/lib`: tokens, fibonacci, mood, raf (bucle único), telemetría (cliente y store), hash, rate-limit, rules, `ask-claude` (hook opcional).
+- `src/lib`: tokens, fibonacci, mood, phi, telemetría (cliente y store), hash, rate-limit, rules, `ask-claude` (hook opcional).
 - `orchestrator/`: `design-tokens.json`, `rules.json`, `prompts/`.
 
 ## Componentes cliente
-Solo MoodProvider, MoodDial, AmbientCanvas, ChapterNav, ProjectsBoard (diálogo), ContactForm, RevealController, TelemetryRoot y Edition. `Grano` es un Server Component: su animación es CSS puro.
+Solo MoodProvider, MoodSelector/MoodGauge/MoodStatus, SiteNav, ProjectsBoard (diálogo), ContactForm, RevealController, TelemetryRoot, Edition, MotionRoot, CornerMeta, GloveCursor y GuidesGate. `Grano` es un Server Component: su animación es CSS puro (en el pasillo, la avanza el scroll).
 
 ## Moods
 `data-mood` en `<html>` (`amber-day`, `liminal-green`, `jazz-night`). El script de arranque en `<head>` aplica el mood guardado antes de pintar. Detección: `GET /api/mood` y hora local (`Intl`); el dial manual guarda la elección en `localStorage`.

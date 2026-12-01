@@ -4,8 +4,8 @@ Revisa `{{ruta o componente}}` contra `orchestrator/rules.json`.
 
 Checklist:
 1. Layout: ¿61.8/38.2? ¿espaciado Fibonacci? ¿breakpoints correctos?
-2. Tipografía: máx. 3 fuentes por pliego; Special Elite solo en notas, fechas y sellos.
-3. Movimiento: solo transform/opacity; un único bucle rAF; pausa fuera de viewport; reduced-motion.
+2. Tipografía: máx. 3 familias, cada una solo en su rol (Anton titulares, Instrument Serif acentos, Space Grotesk texto); nueve tamaños; sin mayúsculas fuera de Anton, la barra y los metadatos.
+3. Movimiento: solo transform/opacity; un único ticker de scroll; reduced-motion.
 4. Color: contraste AA en amber-day, liminal-green y jazz-night; neón solo como acento.
 5. Foto: marcos 1:1.618, sujeto en intersección áurea.
 6. Accesibilidad: foco, teclado, landmarks, `details`/`dialog` nativos.

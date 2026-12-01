@@ -7,7 +7,7 @@ Claude actúa como director de arte: decide con tokens y reglas versionadas, y o
 **Opus** para decisiones y orquestación; **Sonnet** para implementación; **Haiku** para tareas mecánicas (renombrados, formateo, sincronizar tokens).
 
 ## Piezas
-- `orchestrator/design-tokens.json`: fuente única (phi, Fibonacci, moods, fuentes).
+- `orchestrator/design-tokens.json`: fuente única (phi, Fibonacci, tamaños, moods, familias y sus roles).
 - `orchestrator/rules.json`: 21 reglas con `{ id, context[], rule, rationale, tokens[] }`.
 - `orchestrator/prompts/`: `00` sistema, `10` nuevo componente, `20` revisión, `30` nuevo proyecto, `40` adaptar a otro proyecto.
 - `POST /api/ui-orchestrator`: devuelve reglas y tokens por `context` (layout, typography, motion, color, photo, component), con `mood` y `viewport` opcionales. Es 100 % determinista.

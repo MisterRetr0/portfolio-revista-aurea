@@ -1,85 +1,228 @@
 .grano {
   width: 100%;
-  max-width: 15rem;
+  max-width: 14rem;
   height: auto;
-  color: var(--ink);
   overflow: visible;
 }
 
-.fill {
-  fill: currentColor;
+.shadow {
+  fill: var(--ink);
+  opacity: 0.22;
 }
 
-.hose {
+.hoseOut {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 9;
+  stroke: var(--grano-line);
+  stroke-width: 12;
   stroke-linecap: round;
 }
 
-.glove circle {
-  fill: #fffaf0;
-  stroke: currentColor;
-  stroke-width: 3;
+.hoseIn {
+  fill: none;
+  stroke: var(--grano-body);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.shoe {
+  fill: var(--grano-body);
+  stroke: var(--grano-line);
+  stroke-width: 4;
+}
+
+.body {
+  fill: var(--grano-body);
+}
+
+/* Desregistro de imprenta: copia en tinta de acento desplazada */
+.misreg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  opacity: var(--misreg);
+}
+
+/* Line boil: tres variantes del contorno que alternan con opacity a 8 fps */
+.boil {
+  fill: none;
+  stroke: var(--grano-line);
+  stroke-width: 5;
+  opacity: 0;
+  animation: boil 375ms steps(1, end) infinite;
+}
+
+.b1 {
+  animation-delay: 0ms;
+}
+
+.b2 {
+  animation-delay: -125ms;
+}
+
+.b3 {
+  animation-delay: -250ms;
+}
+
+@keyframes boil {
+  0% {
+    opacity: 1;
+  }
+
+  33.33% {
+    opacity: 0;
+  }
+}
+
+.inkShift {
+  fill: none;
+  stroke: var(--grano-line);
+  stroke-width: 2;
+  opacity: 0.55;
 }
 
 .crease {
   fill: none;
-  stroke: var(--bg);
-  stroke-width: 5;
+  stroke: var(--grano-paper);
+  stroke-width: 6;
   stroke-linecap: round;
 }
 
-.eyeWhite {
-  fill: #fffaf0;
+.freckles circle,
+.paper {
+  fill: var(--grano-paper);
 }
 
-.smile {
-  fill: none;
-  stroke: #fffaf0;
-  stroke-width: 4;
-  stroke-linecap: round;
+.pupil {
+  fill: var(--grano-body);
+}
+
+.mouth {
+  fill: var(--grano-paper);
+  stroke: var(--grano-line);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.tongue {
+  fill: var(--accent);
+}
+
+.hat {
+  fill: var(--grano-body);
+  stroke: var(--grano-paper);
+  stroke-width: 3;
 }
 
 .band {
   fill: var(--accent);
 }
 
-.sway {
-  transform-origin: 100px 250px;
-  transform-box: view-box;
-  animation: sway 2.584s ease-in-out infinite alternate;
+.glove circle {
+  fill: var(--grano-paper);
+  stroke: var(--grano-line);
+  stroke-width: 2.5;
 }
 
-.wave {
-  transform-origin: 146px 146px;
+/* Animación: grupos con rotate, origen en cadera u hombro */
+.legL,
+.legR,
+.armL,
+.armR,
+.bob,
+.eyes {
   transform-box: view-box;
-  animation: wave 1.597s ease-in-out infinite alternate;
+}
+
+.legL {
+  transform-origin: 105px 222px;
+  animation: stepA 987ms ease-in-out infinite alternate;
+}
+
+.legR {
+  transform-origin: 135px 222px;
+  animation: stepB 987ms ease-in-out infinite alternate;
+}
+
+.armL {
+  transform-origin: 68px 150px;
+  animation: swingA 987ms ease-in-out infinite alternate;
+}
+
+.armR {
+  transform-origin: 172px 150px;
+  animation: swingB 987ms ease-in-out infinite alternate;
+}
+
+.bob {
+  animation: bob 493ms ease-in-out infinite alternate;
 }
 
 .eyes {
-  transform-origin: 100px 140px;
-  transform-box: view-box;
+  transform-origin: 120px 150px;
   animation: blink 4.181s infinite;
 }
 
-@keyframes sway {
+.grano:hover .armR {
+  animation: wave 377ms ease-in-out infinite alternate;
+}
+
+@keyframes stepA {
   from {
-    transform: rotate(-1.5deg);
+    transform: rotate(-20deg);
   }
 
   to {
-    transform: rotate(1.5deg);
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes stepB {
+  from {
+    transform: rotate(20deg);
+  }
+
+  to {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes swingA {
+  from {
+    transform: rotate(16deg);
+  }
+
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes swingB {
+  from {
+    transform: rotate(-16deg);
+  }
+
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes bob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-4px);
   }
 }
 
 @keyframes wave {
   from {
-    transform: rotate(-8deg);
+    transform: rotate(-150deg);
   }
 
   to {
-    transform: rotate(14deg);
+    transform: rotate(-120deg);
   }
 }
 
@@ -96,9 +239,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sway,
-  .wave,
-  .eyes {
+  .legL,
+  .legR,
+  .armL,
+  .armR,
+  .bob,
+  .eyes,
+  .boil,
+  .grano:hover .armR {
     animation: none;
+  }
+
+  .b1 {
+    opacity: 1;
   }
 }

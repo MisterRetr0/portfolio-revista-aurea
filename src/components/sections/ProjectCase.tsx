@@ -8,19 +8,19 @@ export function ProjectCase({ project: p, onClose }: { project: ProjectData; onC
     <article className={styles.case}>
       <header className={styles.head}>
         <div>
-          <p className={styles.kicker}>{p.kicker}</p>
           <h3 id="case-title" className={styles.title}>
             {p.title}
           </h3>
+          <p className={styles.sub}>{p.kicker}</p>
         </div>
-        <button type="button" className={styles.close} onClick={onClose} autoFocus>
+        <button type="button" className={`${styles.close} hand`} onClick={onClose} autoFocus>
           Cerrar
         </button>
       </header>
 
       <div className={styles.cols}>
         <div>
-          <Block title="Contexto / problema">
+          <Block title="Contexto y problema">
             <p>{p.context}</p>
           </Block>
           <Block title="Rol">
@@ -29,14 +29,12 @@ export function ProjectCase({ project: p, onClose }: { project: ProjectData; onC
               {p.roleNote && (
                 <>
                   {" "}
-                  <small>
-                    <Galerada text={p.roleNote} />
-                  </small>
+                  <Galerada text={p.roleNote} />
                 </>
               )}
             </p>
           </Block>
-          <Block title="Enfoque / arquitectura">
+          <Block title="Enfoque y arquitectura">
             <ul className={styles.list}>
               {p.approach.map((a) => (
                 <li key={a}>{a}</li>
@@ -54,33 +52,29 @@ export function ProjectCase({ project: p, onClose }: { project: ProjectData; onC
               </ol>
             </Block>
           )}
-          <Block title="Stack">
-            <ul className={styles.chips}>
-              {p.stack.map((s) => (
-                <li key={s}>
+          <Block title="Herramientas">
+            <p>
+              {p.stack.map((s, k, arr) => (
+                <span key={s}>
                   <Galerada text={s} />
-                </li>
+                  {k < arr.length - 1 ? ", " : "."}
+                </span>
               ))}
-            </ul>
+            </p>
           </Block>
           <Block title="Estado y aprendizajes">
             <p>{p.state}</p>
             {p.learnings && <p>Aprendizaje: {p.learnings}</p>}
             {p.progress !== undefined && (
-              <>
-                <div className={styles.bar} aria-hidden="true">
-                  {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-                    <span key={i} data-on={(i + 1) / 8 <= (p.progress ?? 0) + 0.0625} />
-                  ))}
-                </div>
+              <p>
+                Avance aproximado: {Math.round(p.progress * 100)} %.
                 {p.progressNote && (
-                  <p>
-                    <small>
-                      <Galerada text={p.progressNote} />
-                    </small>
-                  </p>
+                  <>
+                    {" "}
+                    <Galerada text={p.progressNote} />
+                  </>
                 )}
-              </>
+              </p>
             )}
             {p.pending?.map((x) => (
               <p key={x}>
@@ -88,9 +82,7 @@ export function ProjectCase({ project: p, onClose }: { project: ProjectData; onC
               </p>
             ))}
             {p.notes?.map((n) => (
-              <p key={n} className={styles.note}>
-                {n}
-              </p>
+              <p key={n}>{n}</p>
             ))}
           </Block>
         </div>

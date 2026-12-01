@@ -7,20 +7,19 @@
 .field {
   display: grid;
   gap: var(--s-5);
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
+  font-size: var(--fs-small);
+  font-weight: 700;
 }
 
 .field input,
 .field select,
 .field textarea {
-  font: inherit;
-  font-family: var(--f-text);
-  font-size: 1rem;
+  font-weight: 400;
+  font-size: var(--fs-body);
   color: var(--ink);
   background: var(--card);
-  border: 1px solid var(--ink);
-  border-radius: 3px;
+  border: 1px solid var(--line);
+  border-radius: 0;
   padding: var(--s-13);
   min-height: 2.75rem;
   width: 100%;
@@ -41,16 +40,15 @@
   gap: var(--s-21);
 }
 
+/* Único botón sólido del sitio */
 .send {
   appearance: none;
   min-height: 2.75rem;
   padding: 0 var(--s-34);
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--ink);
-  color: var(--bg);
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
   cursor: pointer;
 }
 
@@ -59,14 +57,8 @@
   cursor: progress;
 }
 
-.alt {
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
-}
-
 .msg {
   margin: 0;
   min-height: 1.5em;
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
+  font-size: var(--fs-small);
 }

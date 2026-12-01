@@ -1,0 +1,34 @@
+.wrap {
+  overflow: hidden;
+  padding: var(--s-34) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.band {
+  transform: rotate(-2deg);
+  margin: 0 -4%;
+  overflow: hidden;
+  padding: var(--s-8) 0;
+  background: var(--bg-2);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+}
+
+.half {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.item {
+  font-family: var(--f-head);
+  font-size: var(--fs-head);
+  line-height: 1.15;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0.1em var(--s-34) 0;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent);
+}

@@ -1,13 +1,12 @@
 .sheet {
-  border: 1px solid var(--line);
-  background: var(--card);
-  padding: var(--s-13) var(--s-21);
+  border-top: 1px solid var(--line);
+  padding: var(--s-13) 0;
 }
 
 .summary {
   cursor: pointer;
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
+  font-size: var(--fs-small);
+  font-weight: 500;
   min-height: 2.75rem;
   display: flex;
   align-items: center;

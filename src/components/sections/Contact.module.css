@@ -1,3 +1,24 @@
+/* Club rojo: la última llamada. Paleta fija en todos los moods. */
+.club {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--club-bg);
+  color: var(--club-ink);
+  --ink: var(--club-ink);
+  --ink-soft: var(--club-ink);
+  --accent: var(--club-gold);
+  --accent-text: var(--club-gold);
+  --on-accent: var(--club-bg);
+  --card: var(--club-bg-2);
+  --line: var(--club-red);
+  border-bottom: 0;
+}
+
+.intro {
+  margin: 0 0 var(--s-21);
+}
+
 .links {
   list-style: none;
   margin: 0;
@@ -13,9 +34,6 @@
 }
 
 .k {
-  font-family: var(--f-mono);
-  font-size: var(--t-small);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
+  font-size: var(--fs-small);
+  font-weight: 700;
 }

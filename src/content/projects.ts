@@ -3,13 +3,13 @@ import type { ProjectCase } from "@/types";
 export const projects: ProjectCase[] = [
   {
     id: "chapole",
-    title: "Chapole · Cafetección",
-    kicker: "chapole.com · Visión artificial para el campo",
-    summary: "Diagnóstico de cafetales por foto: roya en hojas y maduración de frutos.",
+    title: "Chapole (Cafetección)",
+    kicker: "Visión artificial para el campo, en chapole.com",
+    summary: "Diagnóstico de cafetales a partir de una foto, con detección de roya en hojas y estimación de la maduración de los frutos.",
     status: "en-desarrollo",
     statusLabel: "En desarrollo",
     context:
-      "Chapole diagnostica cafetales a partir de una foto: detecta roya en hojas y evalúa la maduración de los frutos. Lema de marca: «Visión artificial para el campo». Nace del proyecto de equipo coffeteccion/Coffeetection, replataformado como chapole-cafeteccion.",
+      "Chapole diagnostica cafetales a partir de una foto. Detecta roya en hojas y evalúa la maduración de los frutos. Su lema es «Visión artificial para el campo». Nació del proyecto de equipo coffeteccion/Coffeetection y lo repliqué sobre una plataforma nueva llamada chapole-cafeteccion.",
     role: "CEO y líder técnico",
     roleNote: "[[POR CONFIRMAR: alcance del rol de CEO]]",
     approach: [
@@ -28,8 +28,8 @@ export const projects: ProjectCase[] = [
   },
   {
     id: "logibot",
-    title: "LogiBot · Montacargas automatizado a escala",
-    kicker: "Pasantía de investigación · Programa Delfín 2024 · Manzanillo, MX",
+    title: "LogiBot, montacargas automatizado a escala",
+    kicker: "Pasantía de investigación del Programa Delfín 2024 en Manzanillo, México",
     summary: "Primera fase de un prototipo a escala de carrito autónomo para carga en almacén.",
     status: "completado",
     statusLabel: "Fase 1 completada",
@@ -47,8 +47,8 @@ export const projects: ProjectCase[] = [
   },
   {
     id: "agv",
-    title: "Carro robot / AGV para logística",
-    kicker: "Semestre 8 · IoT y robótica",
+    title: "Carro robot AGV para logística",
+    kicker: "Proyecto del semestre 8 de IoT y robótica",
     summary: "Vehículo guiado automático con ESP32, RFID y comunicación IoT con una Raspberry Pi 5.",
     status: "prototipo",
     statusLabel: "Prototipo académico",
@@ -68,7 +68,7 @@ export const projects: ProjectCase[] = [
   },
   {
     id: "en-proceso",
-    title: "En proceso · ChamberDeck",
+    title: "ChamberDeck",
     kicker: "Capa de datos y automatización para una cámara de comercio",
     summary: "Un VPS recibe reportes del CRM y alimenta un chatbot, una hoja maestra y un tablero.",
     status: "en-proceso",
@@ -77,7 +77,7 @@ export const projects: ProjectCase[] = [
     progress: 0.55,
     progressNote: "[[POR CONFIRMAR: avance real]] (0.55 es un valor editable de ejemplo)",
     context:
-      "Un VPS recibe reportes del CRM, los guarda en PostgreSQL y alimenta un chatbot web, una hoja maestra en Google Sheets (Apps Script) y un tablero de solo lectura. Filosofía: herramienta de apoyo, nunca reemplazo; ninguna escritura o envío sin aprobación humana.",
+      "Un VPS recibe reportes del CRM, los guarda en PostgreSQL y alimenta un chatbot web, una hoja maestra en Google Sheets (Apps Script) y un tablero de solo lectura. Lo planteo como herramienta de apoyo para las personas, y ninguna escritura o envío ocurre sin aprobación humana.",
     role: "Coordinador Tecnológico",
     approach: [
       "Ingesta de reportes del CRM hacia PostgreSQL.",

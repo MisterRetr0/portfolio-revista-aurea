@@ -1,64 +1,95 @@
 import styles from "./Grano.module.css";
 
-/**
- * "Grano": personaje original. Granito de café antropomorfo en silueta plana,
- * brazos de manguera, guantes blancos, ojos "pie-cut" y sombrero de copa bajo.
- * Animación (bamboleo, saludo, parpadeo) solo con CSS transform; sin JS.
- */
-export function Grano({ className = "", title = "Grano, el granito de café, saludando" }: { className?: string; title?: string }) {
+function Hose({ d }: { d: string }) {
   return (
-    <svg
-      className={`${styles.grano} ${className}`}
-      viewBox="0 0 200 260"
-      role="img"
-      aria-label={title}
-      focusable="false"
-    >
-      <g className={styles.sway}>
-        {/* piernas de manguera y zapatos */}
-        <path d="M84 206 C82 226 78 236 70 244" className={styles.hose} />
-        <path d="M116 206 C118 226 122 236 130 244" className={styles.hose} />
-        <ellipse cx="60" cy="249" rx="15" ry="7" className={styles.fill} />
-        <ellipse cx="140" cy="249" rx="15" ry="7" className={styles.fill} />
+    <>
+      <path d={d} className={styles.hoseOut} />
+      <path d={d} className={styles.hoseIn} />
+    </>
+  );
+}
 
-        {/* brazo izquierdo caído */}
-        <path d="M54 150 C32 158 24 182 36 196" className={styles.hose} />
-        <g className={styles.glove}>
-          <circle cx="36" cy="200" r="11" />
-          <circle cx="26" cy="206" r="4.5" />
-          <circle cx="34" cy="212" r="4.5" />
-          <circle cx="43" cy="211" r="4.5" />
+function Glove({ x, y, side }: { x: number; y: number; side: 1 | -1 }) {
+  return (
+    <g className={styles.glove}>
+      <circle cx={x} cy={y} r="11" />
+      <circle cx={x - 8 * side} cy={y + 10} r="4.5" />
+      <circle cx={x} cy={y + 13} r="4.5" />
+      <circle cx={x + 8 * side} cy={y + 10} r="4.5" />
+      <circle cx={x + 13 * side} cy={y + 1} r="4.5" />
+    </g>
+  );
+}
+
+/**
+ * "Grano" v2: granito de café de manguera de goma, original. Camina en el sitio (un paso cada 987 ms),
+ * parpadea y saluda al pasar el cursor. Colores solo con variables (--grano-*). Animación con CSS transform.
+ */
+export function Grano({ className = "", title = "Grano, el granito de café, caminando", back = false }: { className?: string; title?: string; back?: boolean }) {
+  return (
+    <svg className={`${styles.grano} ${className}`} viewBox="0 0 240 300" role="img" aria-label={title} focusable="false">
+      <ellipse cx="120" cy="287" rx="62" ry="8" className={styles.shadow} />
+
+      {/* piernas y zapatones */}
+      <g className={styles.legL}>
+        <Hose d="M105 222 C104 242 106 256 108 268" />
+        <ellipse cx="120" cy="277" rx="22" ry="9" className={styles.shoe} />
+      </g>
+      <g className={styles.legR}>
+        <Hose d="M135 222 C136 242 134 256 132 268" />
+        <ellipse cx="148" cy="277" rx="22" ry="9" className={styles.shoe} />
+      </g>
+
+      <g className={styles.bob}>
+        {/* brazo izquierdo */}
+        <g className={styles.armL}>
+          <Hose d="M68 150 C46 160 40 186 46 204" />
+          <Glove x={46} y={212} side={-1} />
         </g>
 
-        {/* cuerpo: grano de café */}
-        <ellipse cx="100" cy="150" rx="50" ry="62" className={styles.fill} />
-        <path d="M100 92 C80 126 122 170 100 212" className={styles.crease} />
+        {/* cuerpo: grano de café, con segundo trazo para el grosor de tinta */}
+        <ellipse cx="122" cy="162" rx="58" ry="70" className={styles.misreg} />
+        <ellipse cx="123" cy="163" rx="58" ry="70" className={styles.inkShift} />
+        <ellipse cx="120" cy="160" rx="58" ry="70" className={styles.body} />
+        <ellipse cx="120" cy="160" rx="58" ry="70" className={`${styles.boil} ${styles.b1}`} />
+        <ellipse cx="121" cy="159" rx="59" ry="69" className={`${styles.boil} ${styles.b2}`} />
+        <ellipse cx="119" cy="161" rx="57" ry="71" className={`${styles.boil} ${styles.b3}`} />
+        <path d="M120 96 C98 138 142 190 120 228" className={styles.crease} />
+        {!back && (<>
+        <g className={styles.freckles}>
+          <circle cx="80" cy="172" r="1.8" />
+          <circle cx="88" cy="177" r="1.8" />
+          <circle cx="82" cy="181" r="1.8" />
+          <circle cx="160" cy="172" r="1.8" />
+          <circle cx="152" cy="177" r="1.8" />
+          <circle cx="158" cy="181" r="1.8" />
+        </g>
 
         {/* ojos pie-cut */}
         <g className={styles.eyes}>
-          <circle cx="82" cy="140" r="12" className={styles.eyeWhite} />
-          <circle cx="118" cy="140" r="12" className={styles.eyeWhite} />
-          <circle cx="84" cy="141" r="7" className={styles.fill} />
-          <circle cx="120" cy="141" r="7" className={styles.fill} />
-          <path d="M84 141 L91 136 L91 141 Z" className={styles.eyeWhite} />
-          <path d="M120 141 L127 136 L127 141 Z" className={styles.eyeWhite} />
+          <circle cx="98" cy="150" r="15" className={styles.paper} />
+          <circle cx="142" cy="150" r="15" className={styles.paper} />
+          <circle cx="102" cy="152" r="8.5" className={styles.pupil} />
+          <circle cx="146" cy="152" r="8.5" className={styles.pupil} />
+          <path d="M102 152 L112 143 L112 152 Z" className={styles.paper} />
+          <path d="M146 152 L156 143 L156 152 Z" className={styles.paper} />
         </g>
-        <path d="M88 168 C96 176 104 176 112 168" className={styles.smile} />
 
-        {/* sombrero de copa bajo */}
-        <ellipse cx="100" cy="94" rx="36" ry="7" className={styles.fill} />
-        <rect x="78" y="68" width="44" height="26" rx="4" className={styles.fill} />
-        <rect x="78" y="82" width="44" height="6" className={styles.band} />
+        {/* sonrisa abierta */}
+        <path d="M96 184 Q120 218 144 184 Z" className={styles.mouth} />
+        <ellipse cx="120" cy="198" rx="10" ry="5" className={styles.tongue} />
+        </>)}
 
-        {/* brazo derecho saludando */}
-        <g className={styles.wave}>
-          <path d="M146 146 C170 134 178 112 166 96" className={styles.hose} />
-          <g className={styles.glove}>
-            <circle cx="165" cy="90" r="11" />
-            <circle cx="154" cy="84" r="4.5" />
-            <circle cx="164" cy="77" r="4.5" />
-            <circle cx="175" cy="81" r="4.5" />
-          </g>
+        {/* sombrero de ala corta con cinta */}
+        <rect x="92" y="72" width="56" height="30" rx="7" className={styles.hat} />
+        <rect x="92" y="90" width="56" height="8" className={styles.band} />
+        <path d="M146 94 L162 100 L150 104 Z" className={styles.band} />
+        <ellipse cx="120" cy="102" rx="44" ry="8" className={styles.hat} />
+
+        {/* brazo derecho */}
+        <g className={styles.armR}>
+          <Hose d="M172 150 C194 160 200 186 194 204" />
+          <Glove x={194} y={212} side={1} />
         </g>
       </g>
     </svg>

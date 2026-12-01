@@ -34,7 +34,7 @@ export const onDemand = {
     discreet: ["Liderazgo y negociación", "Buen manejo de organización"],
   },
   tools: {
-    title: "Lenguajes y herramientas puntuales",
+    title: "Otros lenguajes y herramientas",
     items: [
       "C", "C++", "Java", "PHP", "JavaScript", "HTML/CSS", "Bootstrap", "Firebase", "MongoDB",
       "TensorFlow", "OpenCV", "Arduino IDE", "ESP32", "EasyEDA", "Figma", "Notion", "n8n", "Obsidian",

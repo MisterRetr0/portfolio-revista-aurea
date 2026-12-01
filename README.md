@@ -1,6 +1,6 @@
 # Revista Áurea · Portafolio de Camilo Jiménez Loaiza
 
-Portafolio editorial con forma de revista: proporción áurea, espaciado Fibonacci y tres moods (Ámbar Cálido, Verde Liminal, Jazz Nocturno) que cambian según el clima o la hora. Sitio: https://camilojimenez.dev
+Portafolio editorial con forma de revista: proporción áurea, espaciado Fibonacci y tres moods (Imprenta, Club verde y Club azul) que cambian según el clima o la hora. Sitio: https://camilojimenez.dev
 
 ## Cómo correr
 ```bash
